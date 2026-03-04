@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love You Pitchaporn</title>
+<style>
+body{
+  margin:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  perspective: 1000px;
+}
+
+.container{
+  transform-style: preserve-3d;
+  animation: rotate3d 12s linear infinite;
+}
+
+pre{
+  font-size:10px;
+  line-height:10px;
+  font-family: monospace;
+  color:#ff9ecf;
+  text-shadow:
+    0 0 5px #ff9ecf,
+    0 0 10px #ff4da6,
+    0 0 20px #ff1a8c,
+    0 0 40px #ff0066;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes rotate3d{
+  0%   { transform: rotateX(20deg) rotateY(0deg); }
+  50%  { transform: rotateX(20deg) rotateY(180deg); }
+  100% { transform: rotateX(20deg) rotateY(360deg); }
+}
+
+@keyframes glow{
+  from{ filter: brightness(1); }
+  to{ filter: brightness(1.8); }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<pre id="heart"></pre>
+</div>
+
+<script>
+let text = "";
+let message = "love you pitchaporn ";
+
+for(let y=1.5; y>-1.5; y-=0.1){
+  for(let x=-1.5; x<1.5; x+=0.05){
+    let formula = Math.pow(x*x+y*y-1,3) - x*x*y*y*y;
+    text += formula <= 0 ? message : " ";
+  }
+  text += "\n";
+}
+
+document.getElementById("heart").innerText = text;
+</script>
+
+</body>
+</html>
