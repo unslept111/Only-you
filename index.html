@@ -2,68 +2,66 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Love You Pitchaporn</title>
+<title>3D Love</title>
 <style>
 body{
   margin:0;
   background:black;
+  overflow:hidden;
   display:flex;
   justify-content:center;
   align-items:center;
   height:100vh;
-  overflow:hidden;
-  perspective: 1000px;
+  perspective:1200px;
 }
 
-.container{
+.scene{
   transform-style: preserve-3d;
-  animation: rotate3d 12s linear infinite;
+  animation: spin 15s linear infinite;
 }
 
-pre{
-  font-size:10px;
-  line-height:10px;
+.layer{
+  position:absolute;
+  color:#ff69b4;
   font-family: monospace;
-  color:#ff9ecf;
+  font-size:10px;
+  white-space: pre;
   text-shadow:
-    0 0 5px #ff9ecf,
-    0 0 10px #ff4da6,
-    0 0 20px #ff1a8c,
-    0 0 40px #ff0066;
-  animation: glow 2s infinite alternate;
+    0 0 5px #ff69b4,
+    0 0 15px #ff1493,
+    0 0 30px #ff0066;
 }
 
-@keyframes rotate3d{
-  0%   { transform: rotateX(20deg) rotateY(0deg); }
-  50%  { transform: rotateX(20deg) rotateY(180deg); }
-  100% { transform: rotateX(20deg) rotateY(360deg); }
-}
-
-@keyframes glow{
-  from{ filter: brightness(1); }
-  to{ filter: brightness(1.8); }
+@keyframes spin{
+  from{ transform: rotateY(0deg) rotateX(20deg);}
+  to{ transform: rotateY(360deg) rotateX(20deg);}
 }
 </style>
 </head>
 <body>
 
-<div class="container">
-<pre id="heart"></pre>
-</div>
+<div class="scene" id="scene"></div>
 
 <script>
-let text = "";
 let message = "love you pitchaporn ";
+let scene = document.getElementById("scene");
 
-for(let y=1.5; y>-1.5; y-=0.1){
-  for(let x=-1.5; x<1.5; x+=0.05){
-    let formula = Math.pow(x*x+y*y-1,3) - x*x*y*y*y;
-    text += formula <= 0 ? message : " ";
+for(let z=-50; z<=50; z+=10){
+  let text = "";
+  for(let y=1.5; y>-1.5; y-=0.1){
+    for(let x=-1.5; x<1.5; x+=0.05){
+      let formula = Math.pow(x*x+y*y-1,3) - x*x*y*y*y;
+      text += formula <= 0 ? message : " ";
+    }
+    text += "\n";
   }
-  text += "\n";
-}
 
-document.getElementById("heart").innerText = text;
+  let layer = document.createElement("div");
+  layer.className = "layer";
+  layer.style.transform = `translateZ(${z}px)`;
+  layer.innerText = text;
+  scene.appendChild(layer);
+}
 </script>
 
 </body>
